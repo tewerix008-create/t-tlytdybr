@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Задания по дням</title>
+<style>
+*{box-sizing:border-box}
+:root{
+  --bg:#0f1420;--card:#171e2e;--field:#0e1524;--line:#2a3550;
+  --txt:#e8edf7;--dim:#8d9ab5;--acc:#5b8cff;--ok:#3ecf8e;
+}
+body{margin:0;min-height:100vh;color:var(--txt);
+  background:radial-gradient(1200px 600px at 15% -10%,#1b2740,#0f1420 60%);
+  font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:28px 16px 60px}
+h1{font-size:22px;margin:0 0 4px}
+.sub{color:var(--dim);font-size:13px;margin:0 0 6px}
+.stats{color:var(--dim);font-size:13px;margin:0 0 18px}
+.stats b{color:var(--txt)}
+.add{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;display:grid;gap:10px}
+input,select,textarea{background:var(--field);border:1px solid var(--line);color:var(--txt);
+  border-radius:10px;padding:10px 12px;font:inherit;outline:none;width:100%}
+textarea{resize:vertical;min-height:44px;line-height:1.45}
+input:focus,select:focus,textarea:focus{border-color:var(--acc);box-shadow:0 0 0 3px rgba(91,140,255,.15)}
+input::placeholder,textarea::placeholder{color:#5f6c88}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row>*{flex:1 1 120px;min-width:0}
+.submit{background:var(--acc);border:0;color:#fff;border-radius:11px;padding:11px 18px;
+  font:inherit;font-weight:600;cursor:pointer;flex:0 0 auto}
+.submit:hover{filter:brightness(1.08)}
+.tabs{display:flex;gap:6px;margin:18px 0 12px;background:var(--card);
+  padding:5px;border-radius:12px;border:1px solid var(--line)}
+.tabs button{flex:1;background:transparent;color:var(--dim);border:0;padding:8px;
+  border-radius:9px;font:inherit;cursor:pointer}
+.tabs button.on{background:var(--acc);color:#fff}
+.task{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:10px}
+.task.done{opacity:.55}
+.top{display:flex;gap:10px;align-items:flex-start;justify-content:space-between}
+.top h3{margin:0;font-size:15px;font-weight:600;word-break:break-word}
+.badge{font-size:11px;padding:2px 8px;border-radius:999px;border:1px solid var(--line);
+  color:var(--dim);white-space:nowrap;flex:0 0 auto}
+.b1{color:#9db4ff;border-color:#2f4477}
+.b2{color:#f7b04a;border-color:#5a4520}
+.b3{color:#6fe0b0;border-color:#265741}
+.note{margin:9px 0 0;font-size:13px;color:#aab6cd;white-space:pre-wrap;word-break:break-word;
+  border-left:2px solid var(--line);padding:1px 0 1px 9px}
+.meta{display:flex;justify-content:space-between;align-items:center;gap:10px;
+  margin-top:8px;font-size:12px;color:var(--dim)}
+.acts{display:flex;gap:6px}
+.acts button{background:transparent;border:1px solid var(--line);color:var(--dim);
+  border-radius:8px;padding:2px 8px;font-size:12px;cursor:pointer}
+.acts button:hover{color:var(--txt);border-color:var(--acc)}
+.check{display:flex;align-items:center;gap:10px;margin-top:10px;width:100%;
+  background:var(--field);border:1px solid var(--line);color:var(--txt);
+  padding:10px 12px;border-radius:11px;font:inherit;cursor:pointer;text-align:left}
+.check .box{width:20px;height:20px;border-radius:6px;border:2px solid var(--dim);
+  flex:0 0 auto;display:grid;place-items:center}
+.check.on{border-color:var(--ok);color:var(--ok)}
+.check.on .box{background:var(--ok);border-color:var(--ok)}
+.check.on .box::after{content:"✓";color:#06281b;font-size:13px;font-weight:800}
+.grid{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.sq{width:34px;height:34px;border-radius:9px;border:1px solid var(--line);
+  background:var(--field);color:var(--dim);font:inherit;font-size:12px;cursor:pointer}
+.sq.now{box-shadow:inset 0 0 0 2px var(--acc);color:var(--txt)}
+.sq.fut{opacity:.45}
+.sq.on{background:var(--ok);border-color:var(--ok);color:#06281b;font-weight:700;opacity:1}
+.bar{height:8px;background:var(--field);border:1px solid var(--line);
+  border-radius:99px;overflow:hidden;margin-top:10px}
+.bar>i{display:block;height:100%;background:var(--ok);transition:width .2s}
+.empty{color:var(--dim);text-align:center;padding:26px 10px;border:1px dashed var(--line);
+  border-radius:16px;font-size:14px}
+.link{background:none;border:0;color:var(--acc);font:inherit;cursor:pointer;
+  text-decoration:underline;padding:0}
+footer{color:var(--dim);font-size:12px;margin-top:22px;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Задания по дням</h1>
+  <p class="sub" id="todayLabel"></p>
+  <p class="stats" id="stats"></p>
+
+  <form class="add" id="addForm">
+    <input id="title" placeholder="Что нужно сделать?" maxlength="120" autocomplete="off">
+    <textarea id="note" rows="2" maxlength="500"
+      placeholder="Уточнение: адрес, время, детали (необязательно)"></textarea>
+    <div class="row">
+      <select id="type">
+        <option value="single">На один день</option>
+        <option value="range">На несколько дней</option>
+        <option value="daily">Каждый день</option>
+      </select>
+      <input id="days" type="number" min="2" max="365" value="3" title="Сколько дней">
+      <input id="start" type="date" title="Дата начала">
+      <button class="submit" type="submit">Добавить</button>
+    </div>
+  </form>
+
+  <nav class="tabs">
+    <button data-filter="today" class="on">Сегодня</button>
+    <button data-filter="active">Активные</button>
+    <button data-filter="done">Готовые</button>
+  </nav>
+
+  <div id="list"></div>
+
+  <footer>Данные хранятся только в этом браузере. Очистка данных сайта удалит задания.</footer>
+</div>
+
+<script>
+const KEY='day_tasks_v1';
+const MON=['янв','фев','мар','апр','мая','июн','июл','авг','сен','окт','ноя','дек'];
+const pad=n=>String(n).padStart(2,'0');
+const toKey=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const todayKey=()=>toKey(new Date());
+const uid=()=>Math.random().toString(36).slice(2,9);
+
+function addDays(k,n){
+  const p=k.split('-').map(Number);
+  return toKey(new Date(p[0],p[1]-1,p[2]+n));
+}
+function fmtDate(k){
+  const p=k.split('-').map(Number);
+  return p[2]+' '+MON[p[1]-1]+(p[0]===new Date().getFullYear()?'':' '+p[0]);
+}
+function plural(n,a,b,c){
+  const n10=n%10,n100=n%100;
+  if(n10===1&&n100!==11)return a;
+  if(n10>=2&&n10<=4&&(n100<10||n100>=20))return b;
+  return c;
+}
+function esc(s){
+  return String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+}
+
+let tasks=[];
+try{
+  const raw=JSON.parse(localStorage.getItem(KEY)||'[]');
+  if(Array.isArray(raw)) tasks=raw;
+}catch(e){ tasks=[]; }
+let filter='today';
+
+function save(){ try{ localStorage.setItem(KEY,JSON.stringify(tasks)); }catch(e){} }
+
+const endOf=t=>addDays(t.start,t.days-1);
+
+function countDone(t){
+  let c=0;
+  for(let i=0;i<t.days;i++) if(t.done[addDays(t.start,i)]) c++;
+  return c;
+}
+function isComplete(t){
+  if(t.type==='single') return !!t.done;
+  if(t.type==='range') return countDone(t)===t.days;
+  return false;
+}
+function isActiveToday(t,today){
+  if(t.type==='single') return !t.done && t.start<=today;
+  if(t.type==='daily') return today>=t.start;
+  return today>=t.start && today<=endOf(t);
+}
+function streak(t){
+  const today=todayKey();
+  let k=t.done[today]?today:addDays(today,-1), s=0;
+  while(t.done[k]&&s<4000){ s++; k=addDays(k,-1); }
+  return s;
+}
+
+function noteHTML(t){
+  return t.note ? '<p class="note">'+esc(t.note)+'</p>' : '';
+}
+
+function cardHTML(t){
+  const today=todayKey();
+  const done=isComplete(t);
+  let badge='',meta='',body='';
+
+  if(t.type==='single'){
+    badge='<span class="badge b1">один день</span>';
+    meta = t.start===today ? 'на сегодня'
+         : (t.start<today ? 'было '+fmtDate(t.start) : 'на '+fmtDate(t.start));
+    body='<button class="check '+(t.done?'on':'')+'" data-act="toggleSingle" data-id="'+t.id+'">'+
+      '<span class="box"></span><span>'+(t.done?'Выполнено':'Отметить выполненным')+'</span></button>';
+  } else if(t.type==='range'){
+    const don=countDone(t);
+    badge='<span class="badge b2">'+t.days+' '+plural(t.days,'день','дня','дней')+'</span>';
+    meta=fmtDate(t.start)+' — '+fmtDate(endOf(t))+' · '+don+' из '+t.days;
+    if(t.days<=31){
+      let sq='';
+      for(let i=0;i<t.days;i++){
+        const d=addDays(t.start,i);
+        const c=['sq'];
+        if(t.done[d]) c.push('on');
+        if(d===today) c.push('now');
+        if(d>today) c.push('fut');
+        sq+='<button class="'+c.join(' ')+'" data-act="toggleDay" data-id="'+t.id+'" data-date="'+d+
+            '" title="'+fmtDate(d)+'">'+Number(d.slice(8))+'</button>';
+      }
+      body='<div class="grid">'+sq+'</div>';
+    }else{
+      body='<div class="bar"><i style="width:'+Math.round(don/t.days*100)+'%"></i></div>';
+    }
+  } else {
+    badge='<span class="badge b3">каждый день</span>';
+    const dn=!!t.done[today], st=streak(t);
+    meta='серия: '+st+' '+plural(st,'день','дня','дней');
+    let week='';
+    for(let i=6;i>=0;i--){
+      const d=addDays(today,-i);
+      const c=['sq'];
+      if(t.done[d]) c.push('on');
+      if(i===0) c.push('now');
+      week+='<button class="'+c.join(' ')+'" data-act="toggleDay" data-id="'+t.id+'" data-date="'+d+
+            '" title="'+fmtDate(d)+'">'+Number(d.slice(8))+'</button>';
+    }
+    body='<button class="check '+(dn?'on':'')+'" data-act="toggleDay" data-id="'+t.id+
+      '" data-date="'+today+'"><span class="box"></span><span>'+
+      (dn?'Сегодня выполнено':'Отметить на сегодня')+'</span></button>'+
+      '<div class="grid">'+week+'</div>';
+  }
+
+  return '<article class="task '+(done?'done':'')+'">'+
+    '<div class="top"><h3>'+esc(t.title)+'</h3>'+badge+'</div>'+
+    noteHTML(t)+
+    '<div class="meta"><span>'+meta+'</span><span class="acts">'+
+      '<button data-act="note" data-id="'+t.id+'" title="Уточнение">'+
+        (t.note?'уточн. ✓':'уточн.')+'</button>'+
+      '<button data-act="rename" data-id="'+t.id+'" title="Переименовать">✎</button>'+
+      '<button data-act="del" data-id="'+t.id+'" title="Удалить">✕</button>'+
+    '</span></div>'+body+'</article>';
+}
+
+function emptyHTML(){
+  if(filter==='today')
+    return '<div class="empty">На сегодня активных заданий нет.<br>'+
+      'Добавьте выше: например «зарядка» каждый день или «разобрать шкаф» на 3 дня.</div>';
+  if(filter==='done') return '<div class="empty">Пока ничего не выполнено.</div>';
+  return '<div class="empty">Заданий нет. <button class="link" data-act="sample">Добавить примеры</button></div>';
+}
+
+function render(){
+  const today=todayKey();
+  document.getElementById('todayLabel').textContent=
+    new Date().toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long'});
+
+  document.querySelectorAll('.tabs button').forEach(b=>
+    b.classList.toggle('on',b.dataset.filter===filter));
+
+  const activeNow=tasks.filter(t=>isActiveToday(t,today));
+  const activeDone=activeNow.filter(t=>t.type==='single'?t.done:!!t.done[today]).length;
+  document.getElementById('stats').innerHTML = activeNow.length
+    ? 'Сегодня отмечено <b>'+activeDone+'</b> из <b>'+activeNow.length+'</b>'
+    : 'На сегодня отмеченных заданий нет';
+
+  let items=tasks.slice().sort((a,b)=>(isComplete(a)-isComplete(b))||(b.created||0)-(a.created||0));
+  if(filter==='today') items=items.filter(t=>isActiveToday(t,today));
+  else if(filter==='done') items=items.filter(isComplete);
+  else items=items.filter(t=>!isComplete(t));
+
+  document.getElementById('list').innerHTML = items.length
+    ? items.map(cardHTML).join('')
+    : emptyHTML();
+}
+
+function addSamples(){
+  const t0=todayKey();
+  tasks.unshift(
+    {id:uid(),title:'Выпить 2 л воды',note:'бутылка на рабочем столе',type:'daily',start:t0,days:1,done:{},created:Date.now()},
+    {id:uid(),title:'Разобрать балкон',note:'1 день — коробки\n2 день — инструменты\n3 день — вынести мусор',type:'range',start:t0,days:5,done:{},created:Date.now()},
+    {id:uid(),title:'Позвонить в клинику',note:'+7 ... , до 18:00, спросить про запись',type:'single',start:t0,days:1,done:false,created:Date.now()}
+  );
+  save();render();
+}
+
+document.addEventListener('click',e=>{
+  const tab=e.target.closest('.tabs button');
+  if(tab){ filter=tab.dataset.filter; render(); return; }
+
+  const sample=e.target.closest('[data-act="sample"]');
+  if(sample){ addSamples(); return; }
+
+  const el=e.target.closest('[data-act]');
+  if(!el) return;
+  const t=tasks.find(x=>x.id===el.dataset.id);
+  if(!t) return;
+  const act=el.dataset.act;
+
+  if(act==='toggleSingle'){
+    t.done=!t.done;
+  }else if(act==='toggleDay'){
+    const d=el.dataset.date;
+    if(t.done[d]) delete t.done[d]; else t.done[d]=true;
+  }else if(act==='note'){
+    const v=prompt('Уточнение к заданию (можно оставить пустым, чтобы убрать):', t.note||'');
+    if(v===null) return;
+    const s=v.trim();
+    if(s) t.note=s.slice(0,500); else delete t.note;
+  }else if(act==='rename'){
+    const v=prompt('Название задания:',t.title);
+    if(v===null) return;
+    const s=v.trim();
+    if(!s) return;
+    t.title=s.slice(0,120);
+  }else if(act==='del'){
+    if(!confirm('Удалить задание «'+t.title+'»?')) return;
+    tasks=tasks.filter(x=>x.id!==t.id);
+  }
+  save();render();
+});
+
+const form=document.getElementById('addForm');
+const typeSel=document.getElementById('type');
+const daysInp=document.getElementById('days');
+const startInp=document.getElementById('start');
+const titleInp=document.getElementById('title');
+const noteInp=document.getElementById('note');
+
+function syncForm(){ daysInp.style.display = typeSel.value==='range' ? '' : 'none'; }
+typeSel.addEventListener('change',syncForm);
+startInp.value=todayKey();
+syncForm();
+
+form.addEventListener('submit',e=>{
+  e.preventDefault();
+  const title=titleInp.value.trim();
+  if(!title){ titleInp.focus(); return; }
+  const type=typeSel.value;
+  let days=1;
+  if(type==='range'){
+    days=Math.min(365,Math.max(2,parseInt(daysInp.value,10)||2));
+    daysInp.value=days;
+  }
+  const start=startInp.value||todayKey();
+  const note=noteInp.value.trim();
+  const task={
+    id:uid(),title:title.slice(0,120),type:type,start:start,days:days,
+    done: type==='single' ? false : {}, created:Date.now()
+  };
+  if(note) task.note=note.slice(0,500);
+  tasks.unshift(task);
+  titleInp.value='';
+  noteInp.value='';
+  save();render();titleInp.focus();
+});
+
+render();
+</script>
+</body>
+</html>
