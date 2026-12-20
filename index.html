@@ -12,67 +12,89 @@
 }
 body{margin:0;min-height:100vh;color:var(--txt);
   background:radial-gradient(1200px 600px at 15% -10%,#1b2740,#0f1420 60%);
-  font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
-.wrap{max-width:760px;margin:0 auto;padding:28px 16px 60px}
-h1{font-size:22px;margin:0 0 4px}
-.sub{color:var(--dim);font-size:13px;margin:0 0 6px}
-.stats{color:var(--dim);font-size:13px;margin:0 0 18px}
+  font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.wrap{max-width:1080px;margin:0 auto;padding:20px 14px 50px}
+h1{font-size:20px;margin:0 0 3px}
+.sub{color:var(--dim);font-size:12px;margin:0 0 4px}
+.stats{color:var(--dim);font-size:12px;margin:0 0 12px}
 .stats b{color:var(--txt)}
-.add{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;display:grid;gap:10px}
+
+.add{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px;display:grid;gap:8px}
 input,select,textarea{background:var(--field);border:1px solid var(--line);color:var(--txt);
-  border-radius:10px;padding:10px 12px;font:inherit;outline:none;width:100%}
-textarea{resize:vertical;min-height:44px;line-height:1.45}
+  border-radius:9px;padding:8px 10px;font:inherit;outline:none;width:100%}
+textarea{resize:vertical;min-height:38px;line-height:1.4}
 input:focus,select:focus,textarea:focus{border-color:var(--acc);box-shadow:0 0 0 3px rgba(91,140,255,.15)}
 input::placeholder,textarea::placeholder{color:#5f6c88}
-.row{display:flex;gap:8px;flex-wrap:wrap}
-.row>*{flex:1 1 120px;min-width:0}
-.submit{background:var(--acc);border:0;color:#fff;border-radius:11px;padding:11px 18px;
+.row{display:flex;gap:7px;flex-wrap:wrap}
+.row>*{flex:1 1 110px;min-width:0}
+.submit{background:var(--acc);border:0;color:#fff;border-radius:9px;padding:9px 16px;
   font:inherit;font-weight:600;cursor:pointer;flex:0 0 auto}
 .submit:hover{filter:brightness(1.08)}
-.tabs{display:flex;gap:6px;margin:18px 0 12px;background:var(--card);
-  padding:5px;border-radius:12px;border:1px solid var(--line)}
-.tabs button{flex:1;background:transparent;color:var(--dim);border:0;padding:8px;
-  border-radius:9px;font:inherit;cursor:pointer}
+
+.bar-top{display:flex;gap:7px;margin:12px 0 10px;align-items:stretch}
+.tabs{display:flex;gap:5px;flex:1;background:var(--card);padding:4px;
+  border-radius:11px;border:1px solid var(--line)}
+.tabs button{flex:1;background:transparent;color:var(--dim);border:0;padding:7px 4px;
+  border-radius:8px;font:inherit;font-size:13px;cursor:pointer}
 .tabs button.on{background:var(--acc);color:#fff}
-.task{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:10px}
-.task.done{opacity:.55}
-.top{display:flex;gap:10px;align-items:flex-start;justify-content:space-between}
-.top h3{margin:0;font-size:15px;font-weight:600;word-break:break-word}
-.badge{font-size:11px;padding:2px 8px;border-radius:999px;border:1px solid var(--line);
-  color:var(--dim);white-space:nowrap;flex:0 0 auto}
+.cols{background:var(--card);border:1px solid var(--line);color:var(--dim);
+  border-radius:11px;padding:0 11px;font:inherit;font-size:12px;cursor:pointer;white-space:nowrap}
+.cols:hover{color:var(--txt);border-color:var(--acc)}
+
+#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));
+  gap:8px;align-items:start}
+#list.one{grid-template-columns:1fr}
+
+.task{background:var(--card);border:1px solid var(--line);border-radius:13px;
+  padding:10px 11px}
+.task.done{opacity:.5}
+.top{display:flex;gap:8px;align-items:flex-start;justify-content:space-between}
+.top h3{margin:0;font-size:14px;font-weight:600;line-height:1.3;word-break:break-word}
+.badge{font-size:10px;padding:1px 7px;border-radius:999px;border:1px solid var(--line);
+  color:var(--dim);white-space:nowrap;flex:0 0 auto;line-height:1.6}
 .b1{color:#9db4ff;border-color:#2f4477}
 .b2{color:#f7b04a;border-color:#5a4520}
 .b3{color:#6fe0b0;border-color:#265741}
-.note{margin:9px 0 0;font-size:13px;color:#aab6cd;white-space:pre-wrap;word-break:break-word;
-  border-left:2px solid var(--line);padding:1px 0 1px 9px}
-.meta{display:flex;justify-content:space-between;align-items:center;gap:10px;
-  margin-top:8px;font-size:12px;color:var(--dim)}
-.acts{display:flex;gap:6px}
+
+.note{margin:6px 0 0;font-size:12px;color:#a6b2c9;white-space:pre-wrap;
+  word-break:break-word;border-left:2px solid var(--line);padding:0 0 0 8px;
+  cursor:pointer;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;
+  overflow:hidden}
+.note.open{display:block;-webkit-line-clamp:unset;overflow:visible}
+
+.meta{display:flex;justify-content:space-between;align-items:center;gap:8px;
+  margin-top:6px;font-size:11px;color:var(--dim);line-height:1.5}
+.acts{display:flex;gap:4px}
 .acts button{background:transparent;border:1px solid var(--line);color:var(--dim);
-  border-radius:8px;padding:2px 8px;font-size:12px;cursor:pointer}
+  border-radius:6px;padding:0 6px;font-size:11px;line-height:1.7;cursor:pointer}
 .acts button:hover{color:var(--txt);border-color:var(--acc)}
-.check{display:flex;align-items:center;gap:10px;margin-top:10px;width:100%;
+
+.check{display:flex;align-items:center;gap:8px;margin-top:7px;width:100%;
   background:var(--field);border:1px solid var(--line);color:var(--txt);
-  padding:10px 12px;border-radius:11px;font:inherit;cursor:pointer;text-align:left}
-.check .box{width:20px;height:20px;border-radius:6px;border:2px solid var(--dim);
+  padding:7px 9px;border-radius:9px;font:inherit;font-size:13px;cursor:pointer;text-align:left}
+.check .box{width:17px;height:17px;border-radius:5px;border:2px solid var(--dim);
   flex:0 0 auto;display:grid;place-items:center}
 .check.on{border-color:var(--ok);color:var(--ok)}
 .check.on .box{background:var(--ok);border-color:var(--ok)}
-.check.on .box::after{content:"✓";color:#06281b;font-size:13px;font-weight:800}
-.grid{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-.sq{width:34px;height:34px;border-radius:9px;border:1px solid var(--line);
-  background:var(--field);color:var(--dim);font:inherit;font-size:12px;cursor:pointer}
+.check.on .box::after{content:"✓";color:#06281b;font-size:11px;font-weight:800}
+
+.grid{display:flex;flex-wrap:wrap;gap:4px;margin-top:7px}
+.sq{width:26px;height:26px;border-radius:7px;border:1px solid var(--line);
+  background:var(--field);color:var(--dim);font:inherit;font-size:11px;cursor:pointer;
+  padding:0;display:grid;place-items:center}
 .sq.now{box-shadow:inset 0 0 0 2px var(--acc);color:var(--txt)}
 .sq.fut{opacity:.45}
 .sq.on{background:var(--ok);border-color:var(--ok);color:#06281b;font-weight:700;opacity:1}
-.bar{height:8px;background:var(--field);border:1px solid var(--line);
-  border-radius:99px;overflow:hidden;margin-top:10px}
-.bar>i{display:block;height:100%;background:var(--ok);transition:width .2s}
-.empty{color:var(--dim);text-align:center;padding:26px 10px;border:1px dashed var(--line);
-  border-radius:16px;font-size:14px}
+
+.bar{height:6px;background:var(--field);border:1px solid var(--line);
+  border-radius:99px;overflow:hidden;margin-top:7px}
+.bar>i{display:block;height:100%;background:var(--ok)}
+
+.empty{color:var(--dim);text-align:center;padding:22px 10px;border:1px dashed var(--line);
+  border-radius:13px;font-size:13px;grid-column:1/-1}
 .link{background:none;border:0;color:var(--acc);font:inherit;cursor:pointer;
   text-decoration:underline;padding:0}
-footer{color:var(--dim);font-size:12px;margin-top:22px;text-align:center}
+footer{color:var(--dim);font-size:11px;margin-top:16px;text-align:center}
 </style>
 </head>
 <body>
@@ -97,11 +119,14 @@ footer{color:var(--dim);font-size:12px;margin-top:22px;text-align:center}
     </div>
   </form>
 
-  <nav class="tabs">
-    <button data-filter="today" class="on">Сегодня</button>
-    <button data-filter="active">Активные</button>
-    <button data-filter="done">Готовые</button>
-  </nav>
+  <div class="bar-top">
+    <nav class="tabs">
+      <button data-filter="today" class="on">Сегодня</button>
+      <button data-filter="active">Активные</button>
+      <button data-filter="done">Готовые</button>
+    </nav>
+    <button class="cols" id="colsBtn">1 в ряд</button>
+  </div>
 
   <div id="list"></div>
 
@@ -110,6 +135,7 @@ footer{color:var(--dim);font-size:12px;margin-top:22px;text-align:center}
 
 <script>
 const KEY='day_tasks_v1';
+const CKEY='day_tasks_cols';
 const MON=['янв','фев','мар','апр','мая','июн','июл','авг','сен','окт','ноя','дек'];
 const pad=n=>String(n).padStart(2,'0');
 const toKey=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
@@ -139,7 +165,9 @@ try{
   const raw=JSON.parse(localStorage.getItem(KEY)||'[]');
   if(Array.isArray(raw)) tasks=raw;
 }catch(e){ tasks=[]; }
+
 let filter='today';
+let cols = localStorage.getItem(CKEY)==='1' ? 1 : 2;
 
 function save(){ try{ localStorage.setItem(KEY,JSON.stringify(tasks)); }catch(e){} }
 
@@ -168,7 +196,9 @@ function streak(t){
 }
 
 function noteHTML(t){
-  return t.note ? '<p class="note">'+esc(t.note)+'</p>' : '';
+  if(!t.note) return '';
+  return '<p class="note" data-act="noteOpen" data-id="'+t.id+
+    '" title="Нажмите, чтобы раскрыть">'+esc(t.note)+'</p>';
 }
 
 function cardHTML(t){
@@ -177,15 +207,15 @@ function cardHTML(t){
   let badge='',meta='',body='';
 
   if(t.type==='single'){
-    badge='<span class="badge b1">один день</span>';
+    badge='<span class="badge b1">1 день</span>';
     meta = t.start===today ? 'на сегодня'
          : (t.start<today ? 'было '+fmtDate(t.start) : 'на '+fmtDate(t.start));
     body='<button class="check '+(t.done?'on':'')+'" data-act="toggleSingle" data-id="'+t.id+'">'+
-      '<span class="box"></span><span>'+(t.done?'Выполнено':'Отметить выполненным')+'</span></button>';
+      '<span class="box"></span><span>'+(t.done?'Выполнено':'Отметить')+'</span></button>';
   } else if(t.type==='range'){
     const don=countDone(t);
     badge='<span class="badge b2">'+t.days+' '+plural(t.days,'день','дня','дней')+'</span>';
-    meta=fmtDate(t.start)+' — '+fmtDate(endOf(t))+' · '+don+' из '+t.days;
+    meta=fmtDate(t.start)+' — '+fmtDate(endOf(t))+' · '+don+'/'+t.days;
     if(t.days<=31){
       let sq='';
       for(let i=0;i<t.days;i++){
@@ -216,7 +246,7 @@ function cardHTML(t){
     }
     body='<button class="check '+(dn?'on':'')+'" data-act="toggleDay" data-id="'+t.id+
       '" data-date="'+today+'"><span class="box"></span><span>'+
-      (dn?'Сегодня выполнено':'Отметить на сегодня')+'</span></button>'+
+      (dn?'Сегодня готово':'Отметить на сегодня')+'</span></button>'+
       '<div class="grid">'+week+'</div>';
   }
 
@@ -247,6 +277,10 @@ function render(){
   document.querySelectorAll('.tabs button').forEach(b=>
     b.classList.toggle('on',b.dataset.filter===filter));
 
+  const list=document.getElementById('list');
+  list.classList.toggle('one',cols===1);
+  document.getElementById('colsBtn').textContent = cols===1 ? '2 в ряд' : '1 в ряд';
+
   const activeNow=tasks.filter(t=>isActiveToday(t,today));
   const activeDone=activeNow.filter(t=>t.type==='single'?t.done:!!t.done[today]).length;
   document.getElementById('stats').innerHTML = activeNow.length
@@ -258,9 +292,7 @@ function render(){
   else if(filter==='done') items=items.filter(isComplete);
   else items=items.filter(t=>!isComplete(t));
 
-  document.getElementById('list').innerHTML = items.length
-    ? items.map(cardHTML).join('')
-    : emptyHTML();
+  list.innerHTML = items.length ? items.map(cardHTML).join('') : emptyHTML();
 }
 
 function addSamples(){
@@ -274,11 +306,16 @@ function addSamples(){
 }
 
 document.addEventListener('click',e=>{
+  if(e.target.closest('#colsBtn')){
+    cols = cols===2 ? 1 : 2;
+    try{ localStorage.setItem(CKEY,String(cols)); }catch(err){}
+    render(); return;
+  }
+
   const tab=e.target.closest('.tabs button');
   if(tab){ filter=tab.dataset.filter; render(); return; }
 
-  const sample=e.target.closest('[data-act="sample"]');
-  if(sample){ addSamples(); return; }
+  if(e.target.closest('[data-act="sample"]')){ addSamples(); return; }
 
   const el=e.target.closest('[data-act]');
   if(!el) return;
@@ -291,8 +328,11 @@ document.addEventListener('click',e=>{
   }else if(act==='toggleDay'){
     const d=el.dataset.date;
     if(t.done[d]) delete t.done[d]; else t.done[d]=true;
+  }else if(act==='noteOpen'){
+    el.classList.toggle('open');
+    return;
   }else if(act==='note'){
-    const v=prompt('Уточнение к заданию (можно оставить пустым, чтобы убрать):', t.note||'');
+    const v=prompt('Уточнение к заданию (пусто — убрать):', t.note||'');
     if(v===null) return;
     const s=v.trim();
     if(s) t.note=s.slice(0,500); else delete t.note;
